@@ -1,0 +1,78 @@
+WHERE TO PUT IT
+
+Save the script into your home directory:
+
+~/new-next15-app.zsh
+
+
+Make it executable:
+
+chmod +x ~/new-next15-app.zsh
+
+
+(Optional) Add an alias in your ~/.zshrc:
+
+alias newapp="~/new-next15-app.zsh"
+
+
+Reload shell:
+
+source ~/.zshrc
+
+🧪 HOW TO USE IT
+Example: create a new project named acme-dashboard
+newapp acme-dashboard
+
+
+OR if not using the alias:
+
+~/new-next16-app.zsh acme-dashboard
+
+"/Volumes/Roni SSD/A01-apps/next-16/new-next16-app.zsh codeco-white"
+Option 2: Escape the space
+zsh
+Copy code
+/Volumes/Roni\ SSD/A01-apps/next-16/new-next16-app.zsh
+Option 3: cd into the folder, then run
+zsh
+Copy code
+cd "/Volumes/Roni SSD/A01-apps/next-16"
+./new-next16-app.zsh
+If you need to mark it executable
+zsh
+Copy code
+chmod +x "/Volumes/Roni SSD/A01-apps/next-16/new-next16-app.zsh"
+
+📁 Does it create /src?
+
+❌ No — and this is intentional.
+
+Why? (Real-world + Docker)
+
+/src creates longer paths in Docker builds
+
+Docker COPY rules become trickier
+
+Next.js container images are simpler when root is clean
+
+Most production monorepos (Turborepo, Nx) also avoid /src
+
+CI/CD pipelines expect root-level structure
+
+This script uses idiomatic real-world structure:
+
+app/
+public/
+styles or globals (via app/globals.css)
+next.config.ts
+tsconfig.json
+
+
+This is the current 2025 Next.js 15 recommendation.
+
+🏗 This script gives you an EASY, REAL-WORLD, READY-TO-BUILD base.
+
+If you want, I can also generate optional add-ons:
+
+a. Production Dockerfile (2025-optimized for Next.js 15 & Turbopack)
+b. Full project template including: Prettier, Husky, lint-staged, CI pipeline, environment folder, .env.example, and a real project structure
